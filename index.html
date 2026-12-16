@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090d14">
+    <meta
+      name="description"
+      content="A neon-soaked coastal city map with an optional, browser-only live location."
+    >
+    <title>Vice Coast — Night Map</title>
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://basemaps.cartocdn.com">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      crossorigin=""
+    >
+    <link rel="stylesheet" href="./styles.css">
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      crossorigin=""
+      defer
+    ></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Vice Coast home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 42 42" fill="none">
+              <path d="M5 31.5 15.5 10l5.8 12 4-8 11.7 17.5H5Z" />
+              <path d="M10 31.5h23M16 31.5l5-9.5 5 9.5" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>VICE COAST</strong>
+            <span>AFTER DARK, FIND YOUR WAY</span>
+          </span>
+        </a>
+
+        <div class="topbar-meta">
+          <span class="signal-dot" aria-hidden="true"></span>
+          <span>LOCAL MAP SYSTEM</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span id="clock">--:--</span>
+        </div>
+      </header>
+
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span>01</span> CITY NAVIGATION / NIGHT SHIFT</p>
+          <h1 id="page-title">Own the <span>night.</span></h1>
+          <p class="hero-copy">A little neon. A lot of coastline. Your position stays yours.</p>
+        </div>
+        <div class="hero-tag" aria-label="Map style">
+          <span class="hero-tag-icon" aria-hidden="true">✳</span>
+          <span><strong>NEON COAST</strong><small>MAP SERIES 01</small></span>
+        </div>
+      </section>
+
+      <section class="map-layout" aria-label="City map and location controls">
+        <aside class="side-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR POSITION</p>
+              <h2>GPS lock</h2>
+            </div>
+            <span class="lock-indicator" id="lock-indicator" aria-hidden="true"></span>
+          </div>
+
+          <div class="location-card" id="location-card">
+            <div class="location-state">
+              <span class="state-glyph" id="state-glyph" aria-hidden="true">⌖</span>
+              <div>
+                <strong id="location-title">Standing by</strong>
+                <span id="location-subtitle">Location sharing is off</span>
+              </div>
+            </div>
+            <div class="coordinates">
+              <div><span>LATITUDE</span><strong id="latitude">--.------</strong></div>
+              <div><span>LONGITUDE</span><strong id="longitude">--.------</strong></div>
+            </div>
+            <p class="status-message" id="status-message" role="status" aria-live="polite">
+              Tap locate when you're ready. Your browser will ask first.
+            </p>
+          </div>
+
+          <button class="locate-button" id="locate-button" type="button">
+            <span class="button-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="7" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
+              </svg>
+            </span>
+            <span id="locate-label">Find my location</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="reset-button" id="reset-button" type="button">Back to the coast</button>
+
+          <div class="panel-rule"></div>
+
+          <div class="map-facts">
+            <div class="fact-row">
+              <span class="fact-icon fact-icon-pink" aria-hidden="true">⌁</span>
+              <div><span>MAP REGION</span><strong>Miami &amp; the coast</strong></div>
+            </div>
+            <div class="fact-row">
+              <span class="fact-icon fact-icon-blue" aria-hidden="true">◉</span>
+              <div><span>LOCATION MODE</span><strong>Only while you ask</strong></div>
+            </div>
+          </div>
+
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">◇</span>
+            <p>Your coordinates stay in this browser and are never saved. The map provider can see tile requests for the area you view.</p>
+          </div>
+        </aside>
+
+        <div class="map-frame">
+          <div class="map-topline">
+            <span class="map-region"><span class="map-pin" aria-hidden="true"></span> MIAMI / FLORIDA</span>
+            <span class="map-status"><span class="status-pulse" aria-hidden="true"></span><span id="map-status">MAP ONLINE</span></span>
+          </div>
+          <div id="map" role="application" aria-label="Interactive map of Miami and the Florida coast">
+            <div class="map-loading" id="map-loading">Loading city grid…</div>
+          </div>
+          <div class="map-caption">
+            <span><b>25°46′N</b><i>/</i><b>80°12′W</b><i class="caption-divider">—</i> THE MAGIC CITY</span>
+            <span class="map-caption-right">DRAG TO EXPLORE <b>·</b> SCROLL TO ZOOM</span>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>VICE COAST <i>©</i> 2026 <span class="footer-separator">/</span> AN INDEPENDENT NIGHT MAP</span>
+        <span>NO ACCOUNT <b>·</b> NO LOCATION HISTORY</span>
+      </footer>
+    </main>
+  </body>
+</html>
