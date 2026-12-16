@@ -5,10 +5,15 @@ const modules = [
   { id: "softlock", name: "Softlock-3", family: "BARRIER / FICTIONAL", color: "amber", effects: [12, 8, 15, 86], irritancy: 6 },
   { id: "triune", name: "Triune Mist", family: "BLEND / FICTIONAL", color: "rose", effects: [42, 43, 42, 24], irritancy: 26 },
   { id: "nightglass", name: "Nightglass", family: "WILDCARD / FICTIONAL", color: "violet", effects: [35, 38, 21, 41], irritancy: 33 },
+  { id: "orbit", name: "Orbit-4", family: "CALM / FICTIONAL", color: "blue", effects: [24, 16, 62, 52], irritancy: 9 },
+  { id: "glassroot", name: "Glassroot", family: "BARRIER / FICTIONAL", color: "amber", effects: [20, 12, 28, 73], irritancy: 13 },
+  { id: "siltwave", name: "Siltwave", family: "OIL / FICTIONAL", color: "mint", effects: [69, 32, 13, 18], irritancy: 20 },
+  { id: "morrow", name: "Morrow-3", family: "PORE / FICTIONAL", color: "lilac", effects: [28, 71, 20, 12], irritancy: 24 },
+  { id: "cinderlight", name: "Cinderlight", family: "BLEND / FICTIONAL", color: "rose", effects: [35, 26, 58, 31], irritancy: 16 },
+  { id: "pearlshift", name: "Pearlshift", family: "WILDCARD / FICTIONAL", color: "violet", effects: [48, 37, 34, 49], irritancy: 29 },
 ];
 
 const blend = new Map();
-let customId = 0;
 let draggedModuleId = null;
 
 const library = document.querySelector("#component-library");
@@ -141,33 +146,6 @@ dropZone.addEventListener("drop", (event) => {
   dropZone.classList.remove("is-drag-over");
   const id = event.dataTransfer?.getData("text/plain") || draggedModuleId;
   if (id) addToBlend(id);
-});
-
-document.querySelector("#custom-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const nameInput = document.querySelector("#custom-name");
-  const name = nameInput.value.trim();
-  if (!name) {
-    nameInput.focus();
-    return;
-  }
-
-  const effects = ["custom-oil", "custom-pore", "custom-calm", "custom-barrier"]
-    .map((id) => Math.max(0, Math.min(100, Number(document.querySelector(`#${id}`).value) || 0)));
-  const id = `imaginary-${customId++}`;
-  const colors = ["mint", "lilac", "blue", "amber", "rose", "violet"];
-  modules.push({
-    id,
-    name: name.slice(0, 24),
-    family: "CUSTOM / FICTIONAL",
-    color: colors[customId % colors.length],
-    effects,
-    irritancy: 0,
-  });
-
-  nameInput.value = "";
-  renderLibrary();
-  addToBlend(id);
 });
 
 document.querySelector("#clear-button").addEventListener("click", () => {
