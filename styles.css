@@ -137,6 +137,17 @@ button {
   background: var(--line);
 }
 
+.skin-lab-link {
+  color: #b7d9d4;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.skin-lab-link:hover {
+  color: var(--cyan);
+}
+
 .hero {
   min-height: 179px;
   display: flex;

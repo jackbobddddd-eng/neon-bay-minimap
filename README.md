@@ -2,6 +2,8 @@
 
 A responsive, neon-coastal city map with optional browser geolocation. It uses Leaflet and OpenStreetMap tiles, given a night treatment in the browser.
 
+The optional [Skin Lab](https://jackbobddddd-eng.github.io/neon-bay-minimap/skin-lab.html) page is a browser-only educational illustration of acne-related skin factors. It does not parse formulas, model compounds, or predict safety, efficacy, or cure outcomes.
+
 ## Run locally
 
 Serve the repository root over HTTP:
