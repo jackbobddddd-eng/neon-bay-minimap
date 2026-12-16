@@ -3,143 +3,140 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090d14">
+    <meta name="theme-color" content="#10141c">
     <meta
       name="description"
-      content="A neon-soaked coastal city map with an optional, browser-only live location."
+      content="A fictional, local-only acne formulation sandbox. Simulated scores are not real-world treatment predictions."
     >
-    <title>Vice Coast — Night Map</title>
-    <link rel="preconnect" href="https://unpkg.com">
-    <link rel="preconnect" href="https://basemaps.cartocdn.com">
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      crossorigin=""
-    >
-    <link rel="stylesheet" href="./styles.css">
-    <script
-      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-      crossorigin=""
-      defer
-    ></script>
-    <script src="./app.js" defer></script>
+    <title>Formulation Sandbox — Fictional Lab</title>
+    <link rel="stylesheet" href="./simulator.css">
+    <script src="./simulator.js" defer></script>
   </head>
   <body>
-    <main class="app-shell">
+    <div class="app-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Vice Coast home">
-          <span class="brand-mark" aria-hidden="true">
+        <a class="brand" href="./" aria-label="Formulation Sandbox home">
+          <span class="brand-icon" aria-hidden="true">
             <svg viewBox="0 0 42 42" fill="none">
-              <path d="M5 31.5 15.5 10l5.8 12 4-8 11.7 17.5H5Z" />
-              <path d="M10 31.5h23M16 31.5l5-9.5 5 9.5" />
+              <path d="M12 6h18M15 6v12l-8 14a3 3 0 0 0 2.6 4.5h22.8A3 3 0 0 0 35 32l-8-14V6" />
+              <path d="M11 28h20M16 23h10" />
+              <circle cx="18" cy="31" r="1.3" />
+              <circle cx="25" cy="27" r="1.3" />
             </svg>
           </span>
-          <span class="brand-copy">
-            <strong>VICE COAST</strong>
-            <span>AFTER DARK, FIND YOUR WAY</span>
-          </span>
+          <span class="brand-copy"><strong>FORMULATION SANDBOX</strong><small>SIM LAB / BUILD 01</small></span>
         </a>
-
-        <div class="topbar-meta">
-          <span class="signal-dot" aria-hidden="true"></span>
-          <span>LOCAL MAP SYSTEM</span>
-          <span class="meta-divider" aria-hidden="true"></span>
-          <a class="skin-lab-link" href="./skin-lab.html">SKIN LAB ↗</a>
-          <span class="meta-divider" aria-hidden="true"></span>
-          <span id="clock">--:--</span>
-        </div>
+        <div class="topbar-state"><span></span> LOCAL SESSION <i></i> SIMULATION ONLY</div>
       </header>
 
-      <section class="hero" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow"><span>01</span> CITY NAVIGATION / NIGHT SHIFT</p>
-          <h1 id="page-title">Own the <span>night.</span></h1>
-          <p class="hero-copy">A little neon. A lot of coastline. Your position stays yours.</p>
-        </div>
-        <div class="hero-tag" aria-label="Map style">
-          <span class="hero-tag-icon" aria-hidden="true">✳</span>
-          <span><strong>NEON COAST</strong><small>MAP SERIES 01</small></span>
-        </div>
-      </section>
-
-      <section class="map-layout" aria-label="City map and location controls">
-        <aside class="side-panel">
-          <div class="panel-heading">
-            <div>
-              <p class="eyebrow">YOUR POSITION</p>
-              <h2>GPS lock</h2>
-            </div>
-            <span class="lock-indicator" id="lock-indicator" aria-hidden="true"></span>
+      <main>
+        <section class="hero">
+          <div>
+            <p class="eyebrow"><span>01</span> FICTIONAL MATERIALS / TOY MODEL</p>
+            <h1>Build a <em>what-if.</em></h1>
+            <p class="hero-copy">Drag imaginary components together. Run the sandbox. Change the story.</p>
           </div>
+          <div class="simulation-stamp"><span aria-hidden="true">✳</span><div><strong>NO REAL FORMULAS</strong><small>NOT A MEDICAL PREDICTOR</small></div></div>
+        </section>
 
-          <div class="location-card" id="location-card">
-            <div class="location-state">
-              <span class="state-glyph" id="state-glyph" aria-hidden="true">⌖</span>
-              <div>
-                <strong id="location-title">Standing by</strong>
-                <span id="location-subtitle">Location sharing is off</span>
-              </div>
-            </div>
-            <div class="coordinates">
-              <div><span>LATITUDE</span><strong id="latitude">--.------</strong></div>
-              <div><span>LONGITUDE</span><strong id="longitude">--.------</strong></div>
-            </div>
-            <p class="status-message" id="status-message" role="status" aria-live="polite">
-              Tap locate when you're ready. Your browser will ask first.
-            </p>
-          </div>
-
-          <button class="locate-button" id="locate-button" type="button">
-            <span class="button-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="7" />
-                <circle cx="12" cy="12" r="2" />
-                <path d="M12 2v3m0 14v3M2 12h3m14 0h3" />
-              </svg>
-            </span>
-            <span id="locate-label">Find my location</span>
-            <span class="button-arrow" aria-hidden="true">↗</span>
-          </button>
-          <button class="reset-button" id="reset-button" type="button">Back to the coast</button>
-
-          <div class="panel-rule"></div>
-
-          <div class="map-facts">
-            <div class="fact-row">
-              <span class="fact-icon fact-icon-pink" aria-hidden="true">⌁</span>
-              <div><span>MAP REGION</span><strong>Miami &amp; the coast</strong></div>
-            </div>
-            <div class="fact-row">
-              <span class="fact-icon fact-icon-blue" aria-hidden="true">◉</span>
-              <div><span>LOCATION MODE</span><strong>Only while you ask</strong></div>
-            </div>
-          </div>
-
-          <div class="privacy-note">
-            <span class="privacy-icon" aria-hidden="true">◇</span>
-            <p>Your coordinates stay in this browser and are never saved. The map provider can see tile requests for the area you view.</p>
-          </div>
+        <aside class="safety-banner" aria-label="Simulation limitation">
+          <span class="safety-mark" aria-hidden="true">!</span>
+          <p><strong>Everything here is fictional.</strong> Materials and “success chances” come from made-up sandbox rules—not chemistry, safety testing, or clinical evidence. Nothing here is a recipe or a real-world probability.</p>
         </aside>
 
-        <div class="map-frame">
-          <div class="map-topline">
-            <span class="map-region"><span class="map-pin" aria-hidden="true"></span> MIAMI / FLORIDA</span>
-            <span class="map-status"><span class="status-pulse" aria-hidden="true"></span><span id="map-status">MAP ONLINE</span></span>
-          </div>
-          <div id="map" role="application" aria-label="Interactive map of Miami and the Florida coast">
-            <div class="map-loading" id="map-loading">Loading city grid…</div>
-          </div>
-          <div class="map-caption">
-            <span><b>25°46′N</b><i>/</i><b>80°12′W</b><i class="caption-divider">—</i> THE MAGIC CITY</span>
-            <span class="map-caption-right">DRAG TO EXPLORE <b>·</b> SCROLL TO ZOOM</span>
-          </div>
-        </div>
-      </section>
+        <section class="workbench" aria-label="Fictional acne formulation simulator">
+          <aside class="library-panel">
+            <div class="panel-heading">
+              <div><p class="section-label"><span>01</span> MODULE LIBRARY</p><h2>Imaginary components</h2></div>
+              <span class="library-count" id="library-count">06 MODULES</span>
+            </div>
+            <p class="panel-instruction">Drag a tile into the blend, or use its add button. Make up as many combinations as you like.</p>
+            <div class="component-list" id="component-library" aria-label="Fictional component library"></div>
 
-      <footer class="footer">
-        <span>VICE COAST <i>©</i> 2026 <span class="footer-separator">/</span> AN INDEPENDENT NIGHT MAP</span>
-        <span>NO ACCOUNT <b>·</b> NO LOCATION HISTORY</span>
-      </footer>
-    </main>
+            <form class="custom-module" id="custom-form">
+              <div class="custom-heading"><span class="plus-icon" aria-hidden="true">+</span><div><strong>Invent a module</strong><small>TOY ATTRIBUTES ONLY</small></div></div>
+              <label for="custom-name">Fictional name</label>
+              <input id="custom-name" type="text" maxlength="24" placeholder="e.g. Dreamglass" required>
+              <p class="custom-copy">Set pretend pathway values. Don't enter real ingredients, formulas or doses.</p>
+              <div class="custom-fields">
+                <label for="custom-oil">Oil <input id="custom-oil" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
+                <label for="custom-pore">Pore <input id="custom-pore" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
+                <label for="custom-calm">Calm <input id="custom-calm" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
+                <label for="custom-barrier">Barrier <input id="custom-barrier" type="number" min="0" max="100" value="50" inputmode="numeric"></label>
+              </div>
+              <button class="add-custom-button" type="submit">Add fictional module <span aria-hidden="true">↗</span></button>
+            </form>
+          </aside>
+
+          <div class="mix-column">
+            <section class="mix-panel" aria-labelledby="mix-title">
+              <div class="panel-heading">
+                <div><p class="section-label"><span>02</span> MIXING VESSEL</p><h2 id="mix-title">Your virtual blend</h2></div>
+                <span class="mix-count" id="mix-count">0 COMPONENTS</span>
+              </div>
+
+              <div class="drop-zone" id="drop-zone" aria-label="Drop fictional components here">
+                <div class="empty-state" id="empty-state">
+                  <span class="vessel-icon" aria-hidden="true">
+                    <svg viewBox="0 0 56 56" fill="none">
+                      <path d="M16 9h24M19 9v17L9 44a3 3 0 0 0 2.6 4.5h32.8A3 3 0 0 0 47 44L37 26V9" />
+                      <path d="M14 39h28M20 33h16" />
+                    </svg>
+                  </span>
+                  <strong>Vessel is empty</strong>
+                  <span>Drag imaginary modules here</span>
+                </div>
+                <ul class="blend-list" id="blend-list" aria-live="polite"></ul>
+              </div>
+
+              <div class="blend-options">
+                <label for="blend-form">Virtual format</label>
+                <select id="blend-form">
+                  <option value="cream">Cream / emulsion</option>
+                  <option value="gel">Hydrogel</option>
+                  <option value="patch">Adhesive patch</option>
+                  <option value="injection">Imaginary injection (sandbox only)</option>
+                </select>
+                <button class="clear-button" id="clear-button" type="button">Clear blend</button>
+              </div>
+
+              <div class="baseline">
+                <div class="baseline-header"><div><p class="section-label"><span>03</span> FICTIONAL SCENARIO</p><h3>Starting signals</h3></div><span>0—100 TOY SCALE</span></div>
+                <div class="baseline-controls">
+                  <label for="signal-oil">Oil <output id="signal-oil-value">55</output><input id="signal-oil" type="range" min="0" max="100" value="55"></label>
+                  <label for="signal-pore">Pore buildup <output id="signal-pore-value">55</output><input id="signal-pore" type="range" min="0" max="100" value="55"></label>
+                  <label for="signal-calm">Inflammation <output id="signal-calm-value">45</output><input id="signal-calm" type="range" min="0" max="100" value="45"></label>
+                  <label for="signal-barrier">Barrier stress <output id="signal-barrier-value">25</output><input id="signal-barrier" type="range" min="0" max="100" value="25"></label>
+                </div>
+              </div>
+
+              <button class="run-button" id="run-button" type="button">
+                <span class="run-icon" aria-hidden="true">▶</span>
+                <span>Run sandbox simulation</span>
+                <span class="run-shortcut">TOY MODEL</span>
+              </button>
+            </section>
+
+            <section class="result-panel" id="result-panel" aria-live="polite" aria-labelledby="result-heading">
+              <div class="result-topline">
+                <div><p class="section-label"><span>04</span> SIMULATED OUTPUT</p><h2 id="result-heading">Ready when you are</h2></div>
+                <span class="result-tag">NOT REAL-WORLD ODDS</span>
+              </div>
+              <div class="result-body">
+                <div class="score-wrap"><span class="score-number" id="score-number">—</span><span class="score-percent" id="score-percent"></span></div>
+                <div class="result-copy">
+                  <strong id="result-title">Add a fictional component</strong>
+                  <p id="result-message">The score is generated from arbitrary toy values. It cannot say whether a real product works or is safe.</p>
+                  <div class="result-metrics" id="result-metrics" hidden></div>
+                </div>
+              </div>
+              <div class="result-footnote">SANDBOX SCORE ONLY <span>·</span> NO REAL FORMULA OR TREATMENT ADVICE</div>
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer"><span>FICTIONAL SIMULATION <i>·</i> RUNS IN THIS BROWSER TAB</span><span>NO COMPOUND DATA IS UPLOADED OR SAVED</span></footer>
+    </div>
   </body>
 </html>
